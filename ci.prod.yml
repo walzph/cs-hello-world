@@ -1,6 +1,15 @@
 schemaVersion: v0.2
 prepare:
-  steps: []
+  steps:
+    - command: nix-env -iA nixpkgs.kubectl nixpkgs.kubernetes-helm nixpkgs.helmfile nixpkgs.caddy
+    - command: mkdir -p ~/.kube
+    - command: >-
+        curl -k -X GET
+        https://2.marketplace.gtplatforms.de/api/user-clusters/20/kubeconfig \
+          -H 'accept: application/json' \
+          -H "Authorization: Bearer ${TOKEN}" > ~/.kube/config
+    - command: helm plugin install https://github.com/databus23/helm-diff || echo
+        'already exists'
 test:
   steps: []
 run:
