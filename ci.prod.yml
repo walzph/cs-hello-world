@@ -1,9 +1,6 @@
 schemaVersion: v0.2
 prepare:
-  steps:
-    - command: nix-env -iA nixpkgs.kubectl nixpkgs.kubernetes-helm nixpkgs.helmfile nixpkgs.caddy
-    - command: helm plugin install https://github.com/databus23/helm-diff || echo
-        'already exists'
+  steps: []
 test:
   steps: []
 run:
